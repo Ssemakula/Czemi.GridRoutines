@@ -78,6 +78,22 @@
     With SetColumnProperties settings is {attribute, value}
 ```
 
+ ##  class GridSort ##
+ ``` 
+    Sorts a datagridview by a specified column and direction
+    Only works with DataGridViews whose DataSource is either a BindingSource or DataView
+    Can be used to sort by multiple columns
+    Works by adjusting the header text to include a direction arrow and priority, and adjusting the sort string of the DataSource
+    Adds on click and on double click events to the column headers
+    Click either sets a sort or reverses the direction of an existing sort
+    Double click clears the sort
+ ```
+### Constructor ###
+    gridSort = new GridSort(<DataGridView>, <BindingSource or DataView>, <Action (AfterSort)>, <bool autoHandleDataBinding>)
+
+### Methods ###
+    ClearSort()
+
 ## Counting ##
     int CountUniqueGridItems(this DataGridView dgv, string columnName)
     int GridUniqueCount(this DataGridView dgv, int columnIndex, bool ignoreCase = false)
@@ -85,16 +101,15 @@
     These count items in a specified colum, ignoring duplicates
     GridUniqueCount can also count strings and ignore case
 ```
- # Other Things #
+# Other Things #
 Nugget generated for .NET Framework 4.8.1
 Code should work in NET Framework and .NET 
 
 
 # Change Log #
-Version 1.2.0
+Version 1.4.0
 ```
-Changed various methods into extentions
-Added MoveToRow
+    Added GridSort class to sort datagridviews by column and direction, with click and double click events on column headers
 ```
 
 Version 1.3.0
@@ -103,4 +118,10 @@ Version 1.3.0
     Replaces Czemi.GridFunctionsFrmWk and Czemi.GridFunctions 
     Should run in both .NET Framework 4.8.1 and .NET 8+
 ```
+Version 1.2.0
+```
+    Changed various methods into extentions
+    Added MoveToRow
+```
+
  Licensed under [MIT Licence](https://opensource.org/license/mit)
